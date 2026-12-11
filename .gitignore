@@ -1,0 +1,31 @@
+# ============================================================
+# Flutter / Dart
+# ============================================================
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+.idea/
+.metadata
+
+# ============================================================
+# 本项目产物：可由脚本重新生成，不入库
+# ============================================================
+dist/
+*.apk
+*.aab
+
+# 本机配置与 Gradle 缓存（android/.gitignore 也覆盖，这里再兜一层）
+android/local.properties
+android/.gradle/
+android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+
+# ============================================================
+# 系统 / 编辑器
+# ============================================================
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
