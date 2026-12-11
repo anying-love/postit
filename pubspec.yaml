@@ -2,7 +2,7 @@ name: postit_note_v2
 description: "Post-it Notes v2: an offline paper-style notes app for Android."
 publish_to: 'none'
 
-version: 2.1.0+2
+version: 2.1.1+3
 
 environment:
   sdk: ^3.13.4
