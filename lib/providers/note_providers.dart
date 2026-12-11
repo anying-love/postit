@@ -160,6 +160,24 @@ final statsProvider = FutureProvider<NoteStats>((ref) async {
   return ref.watch(noteRepositoryProvider).stats();
 });
 
+/// 某个月创建的笔记，用于每月回顾。
+final monthNotesProvider = FutureProvider.family<List<NoteWithTags>, DateTime>((
+  ref,
+  month,
+) {
+  // 笔记增删后重新查询。
+  ref.watch(notesProvider);
+  final repo = ref.watch(noteRepositoryProvider);
+  final start = DateTime(month.year, month.month);
+  final end = DateTime(month.year, month.month + 1);
+  return repo.queryWithTags(
+    NoteFilter(
+      createdFrom: start.millisecondsSinceEpoch,
+      createdTo: end.millisecondsSinceEpoch,
+    ),
+  );
+});
+
 /// 供编辑页渲染的笔迹（点集已从持久化格式解出）。
 class StrokeView {
   const StrokeView({

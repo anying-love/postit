@@ -8,6 +8,7 @@ import '../../providers/app_providers.dart';
 import '../../providers/note_providers.dart';
 import '../../providers/settings_providers.dart';
 import '../editor/note_editor_page.dart';
+import '../garden/garden_page.dart';
 import '../home/home_page.dart';
 import '../notes/note_list_page.dart';
 import '../profile/profile_page.dart';
@@ -48,7 +49,12 @@ class _RootShellState extends ConsumerState<RootShell> {
     return Scaffold(
       body: IndexedStack(
         index: index,
-        children: const <Widget>[HomePage(), NoteListPage(), ProfilePage()],
+        children: const <Widget>[
+          HomePage(),
+          NoteListPage(),
+          GardenPage(),
+          ProfilePage(),
+        ],
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: _NewNoteButton(
@@ -126,6 +132,11 @@ class _BottomBar extends StatelessWidget {
           active: Icons.grid_view_rounded,
         ),
         (
+          label: AppText.gardenTitle,
+          icon: Icons.spa_outlined,
+          active: Icons.spa_rounded,
+        ),
+        (
           label: AppText.tabProfile,
           icon: Icons.person_outline_rounded,
           active: Icons.person_rounded,
@@ -147,6 +158,7 @@ class _BottomBar extends StatelessWidget {
           // 给中间 FAB 让位
           const SizedBox(width: 68),
           _item(context, 2),
+          _item(context, 3),
         ],
       ),
     );

@@ -185,5 +185,18 @@ void main() {
         isNot(const NoteFilter(keyword: 'b')),
       );
     });
+
+    test('date range filters notes', () async {
+      final repo = InMemoryNoteRepository();
+      final first = await repo.create(title: 'first');
+      final second = await repo.create(title: 'second');
+      final third = await repo.create(title: 'third');
+
+      final ranged = await repo.query(
+        NoteFilter(createdFrom: second.createdAt, createdTo: third.createdAt),
+      );
+      expect(ranged.map((n) => n.id), <String>[second.id]);
+      expect(ranged.map((n) => n.id), isNot(contains(first.id)));
+    });
   });
 }

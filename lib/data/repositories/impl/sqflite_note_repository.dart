@@ -52,6 +52,14 @@ class SqfliteNoteRepository implements NoteRepository {
       );
       args.add(filter.tagId);
     }
+    if (filter.createdFrom != null) {
+      where.add('n.created_at >= ?');
+      args.add(filter.createdFrom);
+    }
+    if (filter.createdTo != null) {
+      where.add('n.created_at < ?');
+      args.add(filter.createdTo);
+    }
 
     final rows = await _db.rawQuery(
       'SELECT n.* FROM notes n WHERE ${where.join(' AND ')} '

@@ -52,7 +52,7 @@ class AppConstants {
   static const String dbName = 'postit_note.db';
 
   /// 数据库版本。
-  static const int dbVersion = 3;
+  static const int dbVersion = 4;
 
   /// 笔记正文在列表卡片上的最大显示行数。
   static const int cardPreviewLines = 5;

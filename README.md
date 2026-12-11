@@ -17,6 +17,7 @@ and stamps you can put on a note.
 | **Notes** | Four categories, tags, search, favorites, pinning, trash, images, handwriting |
 | **Appearance** | 4 scene themes, 6 paper colors, Chinese / English UI |
 | **Decoration** | Stickers and stamps: star, flower, clover, done, important, idea... up to 6 per note |
+| **Garden** | Tag constellation, mood calendar heatmap, monthly recap |
 | **Privacy** | Fully offline. No internet permission in the manifest. Data stays on the device. |
 
 ---
@@ -48,7 +49,7 @@ lib/
 │  ├─ db/         SQLite schema and migrations
 │  ├─ models/     entities, query filters, decoration model
 │  └─ repositories/  abstract interfaces + SQLite implementations
-├─ features/      home / notes / editor / profile / settings / trash
+├─ features/      home / notes / editor / garden / profile / settings / trash
 ├─ providers/     Riverpod state, split by domain
 ├─ app.dart
 └─ main.dart

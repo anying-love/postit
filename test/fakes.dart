@@ -4,6 +4,7 @@ import 'package:postit_note_v2/data/models/note_image.dart';
 import 'package:postit_note_v2/data/models/note_with_tags.dart';
 import 'package:postit_note_v2/data/models/stroke.dart';
 import 'package:postit_note_v2/data/models/tag.dart';
+import 'package:postit_note_v2/data/models/tag_link.dart';
 import 'package:postit_note_v2/data/repositories/impl/local_media_store.dart';
 import 'package:postit_note_v2/data/repositories/note_repository.dart';
 import 'package:postit_note_v2/data/repositories/tag_repository.dart';
@@ -60,6 +61,9 @@ class InMemoryNoteRepository implements NoteRepository {
       if (kw.isNotEmpty && !n.title.contains(kw) && !n.body.contains(kw)) {
         return false;
       }
+      final created = n.createdAt;
+      if (f.createdFrom != null && created < f.createdFrom!) return false;
+      if (f.createdTo != null && created >= f.createdTo!) return false;
       return true;
     }).toList();
 
@@ -265,5 +269,34 @@ class InMemoryTagRepository implements TagRepository {
   /// 记录笔记与标签的关联，供 usageCounts 统计。
   void link(String noteId, String tagId) {
     _notesOf.putIfAbsent(tagId, () => <String>[]).add(noteId);
+  }
+
+  @override
+  Future<List<TagLink>> coOccurrence() async {
+    final tagsByNote = <String, List<String>>{};
+    _notesOf.forEach((tagId, noteIds) {
+      for (final noteId in noteIds) {
+        tagsByNote.putIfAbsent(noteId, () => <String>[]).add(tagId);
+      }
+    });
+    final counts = <String, int>{};
+    for (final tags in tagsByNote.values) {
+      for (var i = 0; i < tags.length; i++) {
+        for (var j = i + 1; j < tags.length; j++) {
+          final pair = tags[i].compareTo(tags[j]) < 0
+              ? '${tags[i]}|${tags[j]}'
+              : '${tags[j]}|${tags[i]}';
+          counts[pair] = (counts[pair] ?? 0) + 1;
+        }
+      }
+    }
+    return <TagLink>[
+      for (final entry in counts.entries)
+        TagLink(
+          a: entry.key.split('|')[0],
+          b: entry.key.split('|')[1],
+          weight: entry.value,
+        ),
+    ];
   }
 }

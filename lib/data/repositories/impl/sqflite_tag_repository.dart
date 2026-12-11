@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../db/app_database.dart';
 import '../../models/tag.dart';
+import '../../models/tag_link.dart';
 import '../tag_repository.dart';
 
 /// 基于 SQLite 的标签仓库实现。
@@ -82,5 +83,23 @@ class SqfliteTagRepository implements TagRepository {
       result[row['tag_id'] as String] = count is num ? count.toInt() : 0;
     }
     return result;
+  }
+
+  @override
+  Future<List<TagLink>> coOccurrence() async {
+    final rows = await _db.rawQuery(
+      'SELECT a.tag_id AS a, b.tag_id AS b, COUNT(*) AS c '
+      'FROM note_tags a JOIN note_tags b '
+      'ON a.note_id = b.note_id AND a.tag_id < b.tag_id '
+      'GROUP BY a.tag_id, b.tag_id',
+    );
+    return <TagLink>[
+      for (final row in rows)
+        TagLink(
+          a: row['a'] as String,
+          b: row['b'] as String,
+          weight: (row['c'] as num?)?.toInt() ?? 0,
+        ),
+    ];
   }
 }

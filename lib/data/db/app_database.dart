@@ -49,6 +49,10 @@ class AppDatabase {
               where: "key IN ('default_font', 'editor_font')",
             );
           }
+          // v3 -> v4：花园页的每日心情。
+          if (oldVersion < 4) {
+            await db.execute(_createDayMoods);
+          }
         },
       ),
     );
@@ -135,8 +139,19 @@ class AppDatabase {
       )
     ''');
 
+    batch.execute(_createDayMoods);
+
     await batch.commit(noResult: true);
   }
+
+  /// 每日心情：一天一条，`day` 为 `yyyy-MM-dd`。
+  static const String _createDayMoods = '''
+    CREATE TABLE IF NOT EXISTS day_moods (
+      day        TEXT PRIMARY KEY,
+      mood       TEXT    NOT NULL,
+      updated_at INTEGER NOT NULL
+    )
+  ''';
 
   Future<void> close() => _db.close();
 }
