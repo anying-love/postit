@@ -19,8 +19,8 @@ void main() {
       expect(note.displayTitle, 'first line');
     });
 
-    test('shows default text when both empty', () {
-      expect(build().displayTitle, '无标题笔记');
+    test('shows empty text when both empty', () {
+      expect(build().displayTitle, '');
     });
 
     test('truncates long fallback title', () {

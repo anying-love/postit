@@ -1,5 +1,5 @@
 name: postit_note_v2
-description: "Post-it 便利贴 v2 —— 纯离线的纸感便签 App。"
+description: "Post-it Notes v2: an offline paper-style notes app for Android."
 publish_to: 'none'
 
 version: 2.0.0+1
@@ -9,6 +9,8 @@ environment:
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
@@ -34,19 +36,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-
-  fonts:
-    # 正文与代码统一跟随系统字体（Android 已内置 Noto CJK）。
-    # 仅打包有"手写感"的字体，供用户自选。
-    - family: ZCOOLKuaiLe
-      fonts:
-        - asset: assets/fonts/ZCOOLKuaiLe.ttf
-    - family: ZCOOLXiaoWei
-      fonts:
-        - asset: assets/fonts/ZCOOLXiaoWei.ttf
-    - family: ZhiMangXing
-      fonts:
-        - asset: assets/fonts/ZhiMangXing.ttf
-    - family: LiuJianMaoCao
-      fonts:
-        - asset: assets/fonts/LiuJianMaoCao.ttf

@@ -7,28 +7,27 @@ enum DecorationCategory { sticker, stamp }
 ///
 /// [id] 是持久化标识，改名会破坏旧数据；[label] 只用于选择器。
 enum DecorationKind {
-  star('star', '星星', DecorationCategory.sticker, '⭐'),
-  flower('flower', '小花', DecorationCategory.sticker, '🌸'),
-  heart('heart', '爱心', DecorationCategory.sticker, '💛'),
-  clover('clover', '幸运草', DecorationCategory.sticker, '🍀'),
-  sparkle('sparkle', '闪光', DecorationCategory.sticker, '✨'),
-  moon('moon', '月亮', DecorationCategory.sticker, '🌙'),
-  cloud('cloud', '云朵', DecorationCategory.sticker, '☁️'),
-  done('done', '已完成', DecorationCategory.stamp, '已完成'),
-  important('important', '重要', DecorationCategory.stamp, '重要'),
-  idea('idea', '灵感', DecorationCategory.stamp, '灵感'),
-  todo('todo', '待办', DecorationCategory.stamp, '待办'),
-  read('read', '已读', DecorationCategory.stamp, '已读'),
-  pin('pin', '置顶', DecorationCategory.stamp, '置顶');
+  star('star', DecorationCategory.sticker, '⭐'),
+  flower('flower', DecorationCategory.sticker, '🌸'),
+  heart('heart', DecorationCategory.sticker, '💛'),
+  clover('clover', DecorationCategory.sticker, '🍀'),
+  sparkle('sparkle', DecorationCategory.sticker, '✨'),
+  moon('moon', DecorationCategory.sticker, '🌙'),
+  cloud('cloud', DecorationCategory.sticker, '☁️'),
+  done('done', DecorationCategory.stamp),
+  important('important', DecorationCategory.stamp),
+  idea('idea', DecorationCategory.stamp),
+  todo('todo', DecorationCategory.stamp),
+  read('read', DecorationCategory.stamp),
+  pin('pin', DecorationCategory.stamp);
 
-  const DecorationKind(this.id, this.label, this.category, this.glyph);
+  const DecorationKind(this.id, this.category, [this.emoji]);
 
   final String id;
-  final String label;
   final DecorationCategory category;
 
-  /// 贴纸是 emoji，印章是要绘制的文字。
-  final String glyph;
+  /// 贴纸的 emoji；印章为 null，文字由当前语言决定。
+  final String? emoji;
 
   bool get isStamp => category == DecorationCategory.stamp;
 

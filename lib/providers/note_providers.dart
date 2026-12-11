@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart' show Offset;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/constants/app_constants.dart';
 import '../core/utils/time_utils.dart';
 import '../data/models/note.dart';
 import '../data/models/note_filter.dart';
@@ -68,16 +67,8 @@ class NotesNotifier extends AsyncNotifier<List<NoteWithTags>> {
   NoteRepository get _repo => ref.read(noteRepositoryProvider);
 
   /// 新建一条笔记并返回实体。
-  Future<Note> create({
-    String category = 'life',
-    int paperColor = 0,
-    String fontFamily = AppConstants.defaultFontId,
-  }) async {
-    final note = await _repo.create(
-      category: category,
-      paperColor: paperColor,
-      fontFamily: fontFamily,
-    );
+  Future<Note> create({String category = 'life', int paperColor = 0}) async {
+    final note = await _repo.create(category: category, paperColor: paperColor);
     await refresh();
     return note;
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../../data/models/app_settings.dart';
@@ -37,12 +38,12 @@ class ProfilePage extends ConsumerWidget {
             const SizedBox(height: 24),
             StatsRow(stats: stats),
             const SizedBox(height: 28),
-            const SectionHeader(title: '我的标签'),
+            SectionHeader(title: context.t(AppText.myTags)),
             tags.when(
               data: (items) => items.isEmpty
-                  ? const Text(
-                      '还没有标签，在编辑笔记时可以添加',
-                      style: TextStyle(
+                  ? Text(
+                      context.t(AppText.noTagsHint),
+                      style: const TextStyle(
                         fontSize: 13,
                         color: AppColors.textSecondary,
                       ),
@@ -67,23 +68,23 @@ class ProfilePage extends ConsumerWidget {
               items: <_MenuEntry>[
                 _MenuEntry(
                   icon: Icons.delete_outline_rounded,
-                  label: '回收站',
+                  label: context.t(AppText.trash),
                   trailing: trashCount > 0 ? '$trashCount' : null,
                   onTap: () => open(const TrashPage()),
                 ),
                 _MenuEntry(
                   icon: Icons.settings_outlined,
-                  label: '设置',
+                  label: context.t(AppText.settings),
                   onTap: () => open(const SettingsPage()),
                 ),
                 _MenuEntry(
                   icon: Icons.help_outline_rounded,
-                  label: '帮助与反馈',
+                  label: context.t(AppText.helpFeedback),
                   onTap: () => showAboutDialog(
                     context: context,
-                    applicationName: AppConstants.appName,
+                    applicationName: context.t(AppText.appTitle),
                     applicationVersion: AppConstants.appVersion,
-                    applicationLegalese: AppConstants.slogan,
+                    applicationLegalese: context.t(AppText.appSlogan),
                   ),
                 ),
               ],

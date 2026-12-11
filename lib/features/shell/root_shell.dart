@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/note_providers.dart';
@@ -28,10 +29,7 @@ class _RootShellState extends ConsumerState<RootShell> {
     final settings = ref.read(settingsProvider).value;
     final note = await ref
         .read(notesProvider.notifier)
-        .create(
-          paperColor: settings?.defaultPaperColor ?? 0,
-          fontFamily: settings?.defaultFont ?? 'system',
-        );
+        .create(paperColor: settings?.defaultPaperColor ?? 0);
     if (!mounted) return;
     await Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => NoteEditorPage(noteId: note.id)),
@@ -97,7 +95,7 @@ class _NewNoteButton extends StatelessWidget {
       child: IconButton(
         onPressed: onPressed,
         icon: const Icon(Icons.add_rounded, color: Colors.white, size: 28),
-        tooltip: '新建笔记',
+        tooltip: context.t(AppText.newNote),
       ),
     );
   }
@@ -115,16 +113,20 @@ class _BottomBar extends StatelessWidget {
   final Color accent;
   final ValueChanged<int> onChanged;
 
-  static const List<({String label, IconData icon, IconData active})> _items =
-      <({String label, IconData icon, IconData active})>[
-        (label: '首页', icon: Icons.home_outlined, active: Icons.home_rounded),
+  static const List<({AppText label, IconData icon, IconData active})> _items =
+      <({AppText label, IconData icon, IconData active})>[
         (
-          label: '分类',
+          label: AppText.tabHome,
+          icon: Icons.home_outlined,
+          active: Icons.home_rounded,
+        ),
+        (
+          label: AppText.tabCategories,
           icon: Icons.grid_view_outlined,
           active: Icons.grid_view_rounded,
         ),
         (
-          label: '我的',
+          label: AppText.tabProfile,
           icon: Icons.person_outline_rounded,
           active: Icons.person_rounded,
         ),
@@ -140,17 +142,17 @@ class _BottomBar extends StatelessWidget {
       padding: const EdgeInsets.only(top: 6, bottom: 4),
       child: Row(
         children: <Widget>[
-          _item(0),
-          _item(1),
+          _item(context, 0),
+          _item(context, 1),
           // 给中间 FAB 让位
           const SizedBox(width: 68),
-          _item(2),
+          _item(context, 2),
         ],
       ),
     );
   }
 
-  Widget _item(int i) {
+  Widget _item(BuildContext context, int i) {
     final selected = index == i;
     final item = _items[i];
     return Expanded(
@@ -168,7 +170,7 @@ class _BottomBar extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                item.label,
+                context.t(item.label),
                 style: TextStyle(
                   fontSize: 11,
                   color: selected ? accent : AppColors.textSecondary,

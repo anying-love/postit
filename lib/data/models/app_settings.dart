@@ -3,12 +3,11 @@ import '../../core/constants/app_constants.dart';
 /// 全局设置（内存态）。
 class AppSettings {
   const AppSettings({
-    this.nickname = AppConstants.defaultNickname,
-    this.signature = AppConstants.defaultSignature,
+    this.nickname = '',
+    this.signature = '',
     this.themeSceneId = 'sunny',
     this.defaultPaperColor = 0,
-    this.defaultFont = AppConstants.defaultFontId,
-    this.editorFont = AppConstants.defaultFontId,
+    this.language = 'zh',
   });
 
   final String nickname;
@@ -20,38 +19,33 @@ class AppSettings {
   /// 新建笔记时默认使用的纸色下标。
   final int defaultPaperColor;
 
-  /// 新建笔记时默认使用的字体族。
-  final String defaultFont;
-
-  /// 编辑器正文字体族。
-  final String editorFont;
+  /// UI 语言代码：`zh` 或 `en`。
+  final String language;
 
   AppSettings copyWith({
     String? nickname,
     String? signature,
     String? themeSceneId,
     int? defaultPaperColor,
-    String? defaultFont,
-    String? editorFont,
+    String? language,
   }) => AppSettings(
     nickname: nickname ?? this.nickname,
     signature: signature ?? this.signature,
     themeSceneId: themeSceneId ?? this.themeSceneId,
     defaultPaperColor: defaultPaperColor ?? this.defaultPaperColor,
-    defaultFont: defaultFont ?? this.defaultFont,
-    editorFont: editorFont ?? this.editorFont,
+    language: language ?? this.language,
   );
 
   /// 从扁平键值对还原。
   static AppSettings fromMap(Map<String, Object?> map) {
     const fallback = AppSettings();
     return AppSettings(
-      nickname: (map['nickname'] as String?) ?? fallback.nickname,
-      signature: (map['signature'] as String?) ?? fallback.signature,
-      themeSceneId: (map['theme_scene'] as String?) ?? fallback.themeSceneId,
-      defaultPaperColor: (map['default_paper_color'] as int?) ?? 0,
-      defaultFont: (map['default_font'] as String?) ?? fallback.defaultFont,
-      editorFont: (map['editor_font'] as String?) ?? fallback.editorFont,
+      nickname: (map[SettingsKeys.nickname] as String?) ?? fallback.nickname,
+      signature: (map[SettingsKeys.signature] as String?) ?? fallback.signature,
+      themeSceneId:
+          (map[SettingsKeys.themeScene] as String?) ?? fallback.themeSceneId,
+      defaultPaperColor: (map[SettingsKeys.defaultPaperColor] as int?) ?? 0,
+      language: (map[SettingsKeys.language] as String?) ?? fallback.language,
     );
   }
 
@@ -61,7 +55,6 @@ class AppSettings {
     SettingsKeys.signature: signature,
     SettingsKeys.themeScene: themeSceneId,
     SettingsKeys.defaultPaperColor: defaultPaperColor.toString(),
-    SettingsKeys.defaultFont: defaultFont,
-    SettingsKeys.editorFont: editorFont,
+    SettingsKeys.language: language,
   };
 }

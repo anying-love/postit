@@ -11,7 +11,6 @@ class Note {
     this.body = '',
     this.category = 'life',
     this.paperColor = 0,
-    this.fontFamily = AppConstants.defaultFontId,
     this.decorations = const <NoteDecoration>[],
     this.isFavorite = false,
     this.isPinned = false,
@@ -28,9 +27,6 @@ class Note {
 
   /// 便签纸色在 [PaperPalette.colors] 中的下标。
   final int paperColor;
-
-  /// 字体族 id，见 [AppFontFamilies]。
-  final String fontFamily;
 
   /// 贴在便签上的贴纸与印章。
   final List<NoteDecoration> decorations;
@@ -49,14 +45,14 @@ class Note {
 
   NoteCategory get categoryEnum => NoteCategory.fromId(category);
 
-  /// 标题为空时用正文首行兜底，保证卡片上永远有可展示的文字。
+  /// 标题为空时用正文首行兜底；两者都为空时返回空串，由界面给出本地化占位。
   String get displayTitle {
     if (title.trim().isNotEmpty) return title.trim();
     final firstLine = body
         .split('\n')
         .firstWhere((l) => l.trim().isNotEmpty, orElse: () => '')
         .trim();
-    if (firstLine.isEmpty) return '无标题笔记';
+    if (firstLine.isEmpty) return '';
     return firstLine.length > 24 ? '${firstLine.substring(0, 24)}…' : firstLine;
   }
 
@@ -84,7 +80,6 @@ class Note {
     String? body,
     String? category,
     int? paperColor,
-    String? fontFamily,
     List<NoteDecoration>? decorations,
     bool? isFavorite,
     bool? isPinned,
@@ -100,7 +95,6 @@ class Note {
       body: body ?? this.body,
       category: category ?? this.category,
       paperColor: paperColor ?? this.paperColor,
-      fontFamily: fontFamily ?? this.fontFamily,
       decorations: decorations ?? this.decorations,
       isFavorite: isFavorite ?? this.isFavorite,
       isPinned: isPinned ?? this.isPinned,
@@ -117,7 +111,6 @@ class Note {
     'body': body,
     'category': category,
     'paper_color': paperColor,
-    'font_family': fontFamily,
     'decorations': NoteDecoration.encodeList(decorations),
     'is_favorite': isFavorite ? 1 : 0,
     'is_pinned': isPinned ? 1 : 0,
@@ -133,7 +126,6 @@ class Note {
     body: (map['body'] as String?) ?? '',
     category: (map['category'] as String?) ?? 'life',
     paperColor: (map['paper_color'] as int?) ?? 0,
-    fontFamily: (map['font_family'] as String?) ?? AppConstants.defaultFontId,
     decorations: NoteDecoration.decodeList(map['decorations'] as String?),
     isFavorite: ((map['is_favorite'] as int?) ?? 0) == 1,
     isPinned: ((map['is_pinned'] as int?) ?? 0) == 1,

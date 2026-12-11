@@ -27,7 +27,6 @@ class InMemoryNoteRepository implements NoteRepository {
     String body = '',
     String category = 'life',
     int paperColor = 0,
-    String fontFamily = 'system',
   }) async {
     _seq++;
     final note = Note(
@@ -36,7 +35,6 @@ class InMemoryNoteRepository implements NoteRepository {
       body: body,
       category: category,
       paperColor: paperColor,
-      fontFamily: fontFamily,
       createdAt: _now,
       updatedAt: _now,
     );

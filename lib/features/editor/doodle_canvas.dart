@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../providers/note_providers.dart';
 
@@ -135,9 +136,9 @@ class _DoodleCanvasState extends State<DoodleCanvas> {
                   color: AppColors.textSecondary,
                 ),
                 const SizedBox(width: 6),
-                const Text(
-                  '手写涂鸦',
-                  style: TextStyle(
+                Text(
+                  context.t(AppText.doodleTitle),
+                  style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
                   ),
@@ -145,11 +146,17 @@ class _DoodleCanvasState extends State<DoodleCanvas> {
                 const Spacer(),
                 TextButton(
                   onPressed: _strokes.isEmpty ? null : _undo,
-                  child: const Text('撤销', style: TextStyle(fontSize: 12)),
+                  child: Text(
+                    context.t(AppText.undo),
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 ),
                 TextButton(
                   onPressed: _strokes.isEmpty ? null : _clear,
-                  child: const Text('清空', style: TextStyle(fontSize: 12)),
+                  child: Text(
+                    context.t(AppText.clearCanvas),
+                    style: const TextStyle(fontSize: 12),
+                  ),
                 ),
               ],
             ),

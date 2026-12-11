@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/constants/app_constants.dart';
+import 'core/i18n/app_text.dart';
 import 'core/theme/app_theme.dart';
 import 'data/db/app_database.dart';
 import 'data/models/app_settings.dart';
@@ -11,7 +13,7 @@ import 'providers/settings_providers.dart';
 
 /// 应用根组件。
 ///
-/// 主题跟随用户选择的"场景氛围"，切换后整体重建 ThemeData。
+/// 主题跟随用户选择的“场景氛围”，语言跟随用户选择的 UI 语言。
 class PostItApp extends ConsumerWidget {
   const PostItApp({super.key});
 
@@ -21,7 +23,15 @@ class PostItApp extends ConsumerWidget {
     final scene = ThemeScene.fromId(settings.themeSceneId);
 
     return MaterialApp(
-      title: AppConstants.appName,
+      onGenerateTitle: (context) => context.t(AppText.appTitle),
+      locale: Locale(settings.language),
+      supportedLocales: const <Locale>[Locale('zh'), Locale('en')],
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        AppStrings.delegate,
+      ],
       debugShowCheckedModeBanner: false,
       theme: AppTheme.build(scene),
       home: const RootShell(),

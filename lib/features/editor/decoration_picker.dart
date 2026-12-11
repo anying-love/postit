@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/note_decorations.dart';
 import '../../data/models/note_decoration.dart';
@@ -73,13 +74,22 @@ class _DecorationSheetState extends State<_DecorationSheet> {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
               child: Row(
                 children: <Widget>[
-                  const Text(
-                    '贴纸与印章',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  Text(
+                    context.t(AppText.decorationsTitle),
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    '${_items.length}/$_maxDecorations',
+                    context.t(
+                      AppText.decorationCounter,
+                      args: <String, String>{
+                        'n': '${_items.length}',
+                        'max': '$_maxDecorations',
+                      },
+                    ),
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
@@ -89,7 +99,7 @@ class _DecorationSheetState extends State<_DecorationSheet> {
                   if (_items.isNotEmpty)
                     TextButton(
                       onPressed: () => setState(_items.clear),
-                      child: const Text('清空'),
+                      child: Text(context.t(AppText.clear)),
                     ),
                 ],
               ),
@@ -100,7 +110,7 @@ class _DecorationSheetState extends State<_DecorationSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    const _SectionLabel('贴纸'),
+                    const _SectionLabel(AppText.stickersSection),
                     _OptionGrid(
                       kinds: DecorationKind.values
                           .where((k) => !k.isStamp)
@@ -110,7 +120,7 @@ class _DecorationSheetState extends State<_DecorationSheet> {
                       onTap: _toggle,
                     ),
                     const SizedBox(height: 18),
-                    const _SectionLabel('印章'),
+                    const _SectionLabel(AppText.stampsSection),
                     _OptionGrid(
                       kinds: DecorationKind.values
                           .where((k) => k.isStamp)
@@ -133,7 +143,7 @@ class _DecorationSheetState extends State<_DecorationSheet> {
                     backgroundColor: AppColors.textPrimary,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                   ),
-                  child: const Text('完成'),
+                  child: Text(context.t(AppText.done)),
                 ),
               ),
             ),
@@ -147,14 +157,14 @@ class _DecorationSheetState extends State<_DecorationSheet> {
 class _SectionLabel extends StatelessWidget {
   const _SectionLabel(this.text);
 
-  final String text;
+  final AppText text;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Text(
-        text,
+        context.t(text),
         style: const TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w600,
@@ -247,7 +257,7 @@ class _OptionTile extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                kind.label,
+                context.t(decorationLabelFor(kind.id)),
                 style: TextStyle(
                   fontSize: 10.5,
                   color: selected

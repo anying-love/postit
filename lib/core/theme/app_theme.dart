@@ -8,7 +8,6 @@ class AppTheme {
   const AppTheme._();
 
   /// 全局字体跟随系统（Android 已内置 Noto CJK，中文渲染一致）。
-  /// 只有用户在设置中主动选择手写字体时才指定 fontFamily。
   static ThemeData build(ThemeScene scene) {
     final palette = ScenePalette.of(scene);
     final base = ThemeData(
@@ -21,7 +20,7 @@ class AppTheme {
       scaffoldBackgroundColor: palette.background,
     );
 
-    final textTheme = _buildTextTheme(base.textTheme);
+    final textTheme = base.textTheme;
 
     return base.copyWith(
       textTheme: textTheme,
@@ -98,19 +97,13 @@ class AppTheme {
     );
   }
 
-  /// 全局字体跟随系统：Android 已内置 Noto Sans CJK，中文在各机型上
-  /// 渲染一致，无需再打包一份思源黑体（可省约 3MB 包体）。
-  static TextTheme _buildTextTheme(TextTheme base) => base;
-
-  /// 指定字体族的文本样式，供笔记卡片/编辑器按用户选择渲染。
-  static TextStyle noteTextStyle(
-    String fontFamily, {
+  /// 笔记正文/标题的统一文本样式。
+  static TextStyle noteTextStyle({
     double fontSize = 14,
     FontWeight fontWeight = FontWeight.w400,
     Color? color,
     double height = 1.5,
   }) => TextStyle(
-    fontFamily: AppFontFamilies.resolve(fontFamily),
     fontSize: fontSize,
     fontWeight: fontWeight,
     color: color ?? AppColors.textPrimary,

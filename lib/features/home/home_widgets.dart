@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
-import '../../core/utils/date_utils.dart' as fmt;
 import '../../core/widgets/common_widgets.dart';
 
 /// 顶部问候区。
@@ -13,6 +13,7 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final name = nickname.isEmpty ? context.t(AppText.friendName) : nickname;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
       child: Row(
@@ -22,7 +23,10 @@ class HomeHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'Hi, ${nickname.isEmpty ? '朋友' : nickname}!',
+                  context.t(
+                    AppText.helloUser,
+                    args: <String, String>{'name': name},
+                  ),
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
@@ -31,7 +35,7 @@ class HomeHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  fmt.DateUtils.encouragement(),
+                  context.t(greetingForHour(DateTime.now().hour)),
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
@@ -74,7 +78,7 @@ class HomeCategoryCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             Text(
-              category.label,
+              context.t(textForCategory(category)),
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,

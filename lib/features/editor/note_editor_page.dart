@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../core/constants/app_constants.dart';
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/time_utils.dart';
@@ -15,7 +15,6 @@ import '../../data/models/note_image.dart';
 import '../../data/models/stroke.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/note_providers.dart';
-import '../../providers/settings_providers.dart';
 import 'decoration_picker.dart';
 import 'doodle_canvas.dart';
 import 'editor_widgets.dart';
@@ -35,7 +34,7 @@ InputDecoration _plainInput(String hint) => InputDecoration(
 ///
 /// 顶部：返回 / 置顶 / 收藏 / 删除
 /// 中部：便签纸（标题 + 正文 + 图片 + 标签 + 贴纸）+ 涂鸦画板
-/// 底部：字体 / 图片 / 手写 / 贴纸 / 纸色 / 保存
+/// 底部：图片 / 手写 / 贴纸 / 纸色 / 保存
 class NoteEditorPage extends ConsumerStatefulWidget {
   const NoteEditorPage({super.key, required this.noteId});
 
@@ -131,7 +130,10 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
     if (!mounted) return;
     setState(() => _dirty = false);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('已保存'), duration: Duration(seconds: 1)),
+      SnackBar(
+        content: Text(context.t(AppText.saved)),
+        duration: const Duration(seconds: 1),
+      ),
     );
   }
 
@@ -164,16 +166,16 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('放弃未保存的修改？'),
-        content: const Text('返回后，这次的文字、贴纸和笔迹修改都会丢失。'),
+        title: Text(context.t(AppText.discardTitle)),
+        content: Text(context.t(AppText.discardBody)),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('继续编辑'),
+            child: Text(context.t(AppText.keepEditing)),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('放弃'),
+            child: Text(context.t(AppText.discard)),
           ),
         ],
       ),
@@ -193,8 +195,6 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
   @override
   Widget build(BuildContext context) {
     final detailAsync = ref.watch(noteDetailProvider(widget.noteId));
-    final editorFont =
-        ref.watch(settingsProvider).value?.editorFont ?? 'system';
 
     return PopScope(
       canPop: !_dirty,
@@ -235,12 +235,13 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
                               TextField(
                                 controller: _titleController,
                                 style: AppTheme.noteTextStyle(
-                                  note.fontFamily,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                   color: PaperPalette.inkOn,
                                 ),
-                                decoration: _plainInput('标题...'),
+                                decoration: _plainInput(
+                                  context.t(AppText.noteTitleHint),
+                                ),
                               ),
                               const SizedBox(height: 12),
                               TextField(
@@ -248,11 +249,12 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
                                 maxLines: null,
                                 minLines: 6,
                                 style: AppTheme.noteTextStyle(
-                                  note.fontFamily,
                                   fontSize: 15,
                                   color: PaperPalette.inkOn,
                                 ),
-                                decoration: _plainInput('写点什么吧...'),
+                                decoration: _plainInput(
+                                  context.t(AppText.noteBodyHint),
+                                ),
                               ),
                               if (detail.images.isNotEmpty) ...<Widget>[
                                 const SizedBox(height: 16),
@@ -305,7 +307,6 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
                   EditorToolBar(
                     drawing: _drawing,
                     onToggleDrawing: () => setState(() => _drawing = !_drawing),
-                    onPickFont: () => _pickFont(context, editorFont),
                     onPickPaper: () => _pickPaper(context, note.paperColor),
                     onAddImage: () => _addImage(context),
                     onDecorate: _decorate,
@@ -315,44 +316,12 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
               );
             },
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => const Center(child: Text('笔记不存在')),
+            error: (_, _) =>
+                Center(child: Text(context.t(AppText.noteMissing))),
           ),
         ),
       ),
     );
-  }
-
-  Future<void> _pickFont(BuildContext context, String current) async {
-    final chosen = await showModalBottomSheet<String>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          children: <Widget>[
-            for (final option in AppFontFamilies.options)
-              ListTile(
-                title: Text(
-                  option.label,
-                  style: AppTheme.noteTextStyle(option.family, fontSize: 16),
-                ),
-                subtitle: Text(option.hint),
-                trailing: option.family == current
-                    ? const Icon(Icons.check_rounded, size: 18)
-                    : null,
-                onTap: () => Navigator.of(ctx).pop(option.family),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (chosen == null) return;
-    final detail = ref.read(noteDetailProvider(widget.noteId)).value;
-    if (detail == null) return;
-    await ref.read(settingsProvider.notifier).setEditorFont(chosen);
-    await ref
-        .read(notesProvider.notifier)
-        .save(detail.note.copyWith(fontFamily: chosen));
-    ref.invalidate(noteDetailProvider(widget.noteId));
   }
 
   Future<void> _pickPaper(BuildContext context, int currentColor) async {
@@ -365,9 +334,12 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const Text(
-                '选择便签纸色',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              Text(
+                context.t(AppText.paperPickerTitle),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 16),
               Wrap(
@@ -418,12 +390,12 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
           children: <Widget>[
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('从相册选择'),
+              title: Text(context.t(AppText.fromGallery)),
               onTap: () => Navigator.of(ctx).pop(ImageSource.gallery),
             ),
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('拍照'),
+              title: Text(context.t(AppText.takePhoto)),
               onTap: () => Navigator.of(ctx).pop(ImageSource.camera),
             ),
           ],

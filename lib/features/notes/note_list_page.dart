@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../../core/widgets/note_card.dart';
@@ -38,16 +39,16 @@ class _NoteListPageState extends ConsumerState<NoteListPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('删除这条笔记？'),
-        content: const Text('删除后会放进回收站，随时可以还原。'),
+        title: Text(context.t(AppText.deleteNoteTitle)),
+        content: Text(context.t(AppText.deleteNoteBody)),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('取消'),
+            child: Text(context.t(AppText.cancel)),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('删除'),
+            child: Text(context.t(AppText.delete)),
           ),
         ],
       ),
@@ -88,10 +89,10 @@ class _NoteListPageState extends ConsumerState<NoteListPage> {
               child: notesAsync.when(
                 data: (items) => _buildList(items, filter.keyword),
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, _) => const EmptyState(
+                error: (_, _) => EmptyState(
                   icon: Icons.error_outline_rounded,
-                  title: '加载失败',
-                  subtitle: '请稍后重试',
+                  title: context.t(AppText.loadFailed),
+                  subtitle: context.t(AppText.tryAgain),
                 ),
               ),
             ),
@@ -105,8 +106,12 @@ class _NoteListPageState extends ConsumerState<NoteListPage> {
     if (items.isEmpty) {
       return EmptyState(
         icon: Icons.search_off_rounded,
-        title: keyword.isEmpty ? '这里还没有笔记' : '没有找到相关笔记',
-        subtitle: keyword.isEmpty ? '换个分类看看，或点击 ➕ 新建一条' : '试试其它关键词',
+        title: keyword.isEmpty
+            ? context.t(AppText.emptyListTitle)
+            : context.t(AppText.noResultsTitle),
+        subtitle: keyword.isEmpty
+            ? context.t(AppText.emptyListSubtitle)
+            : context.t(AppText.noResultsSubtitle),
       );
     }
 
@@ -160,13 +165,13 @@ class _CategoryTabs extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         children: <Widget>[
           _TabButton(
-            label: '全部',
+            label: context.t(AppText.allCategories),
             selected: selected == null,
             onTap: () => onSelect(null),
           ),
           for (final c in categories)
             _TabButton(
-              label: c.label,
+              label: context.t(textForCategory(c)),
               selected: selected == c.id,
               onTap: () => onSelect(c.id),
             ),
@@ -196,9 +201,9 @@ class _HeaderBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
       child: Row(
         children: <Widget>[
-          const Text(
-            '笔记',
-            style: TextStyle(
+          Text(
+            context.t(AppText.notesTitle),
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
@@ -207,7 +212,7 @@ class _HeaderBar extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: SearchField(
-              hint: '搜索笔记...',
+              hint: context.t(AppText.notesSearchHint),
               controller: controller,
               onChanged: onSearch,
             ),
@@ -215,7 +220,7 @@ class _HeaderBar extends StatelessWidget {
           const SizedBox(width: 4),
           IconButton(
             onPressed: onToggleFavorite,
-            tooltip: '只看收藏',
+            tooltip: context.t(AppText.favoritesOnly),
             icon: Icon(
               favoriteOnly
                   ? Icons.favorite_rounded

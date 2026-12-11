@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 
 /// 编辑页顶部操作栏：返回 / 置顶 / 收藏 / 删除。
@@ -36,7 +37,7 @@ class EditorTopBar extends StatelessWidget {
           const Spacer(),
           IconButton(
             onPressed: onPin,
-            tooltip: '置顶',
+            tooltip: context.t(AppText.pin),
             icon: Icon(
               pinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
               size: 20,
@@ -45,7 +46,7 @@ class EditorTopBar extends StatelessWidget {
           ),
           IconButton(
             onPressed: onFavorite,
-            tooltip: '收藏',
+            tooltip: context.t(AppText.favorite),
             icon: Icon(
               favorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
               size: 20,
@@ -56,7 +57,7 @@ class EditorTopBar extends StatelessWidget {
           ),
           IconButton(
             onPressed: onDelete,
-            tooltip: '删除',
+            tooltip: context.t(AppText.delete),
             icon: const Icon(Icons.delete_outline_rounded, size: 20),
           ),
         ],
@@ -65,13 +66,12 @@ class EditorTopBar extends StatelessWidget {
   }
 }
 
-/// 编辑页底部工具栏：字体 / 图片 / 手写 / 贴纸 / 纸色 / 保存。
+/// 编辑页底部工具栏：图片 / 手写 / 贴纸 / 纸色 / 保存。
 class EditorToolBar extends StatelessWidget {
   const EditorToolBar({
     super.key,
     required this.drawing,
     required this.onToggleDrawing,
-    required this.onPickFont,
     required this.onPickPaper,
     required this.onAddImage,
     required this.onDecorate,
@@ -80,7 +80,6 @@ class EditorToolBar extends StatelessWidget {
 
   final bool drawing;
   final VoidCallback onToggleDrawing;
-  final VoidCallback onPickFont;
   final VoidCallback onPickPaper;
   final VoidCallback onAddImage;
   final VoidCallback onDecorate;
@@ -97,20 +96,36 @@ class EditorToolBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: <Widget>[
-          _tool(Icons.text_fields_rounded, '字体', onPickFont),
-          _tool(Icons.image_outlined, '图片', onAddImage),
-          _tool(Icons.brush_rounded, '手写', onToggleDrawing, active: drawing),
-          _tool(Icons.auto_awesome_outlined, '贴纸', onDecorate),
-          _tool(Icons.palette_outlined, '纸色', onPickPaper),
-          _tool(Icons.check_rounded, '保存', onSave),
+          _tool(context, Icons.image_outlined, AppText.toolImage, onAddImage),
+          _tool(
+            context,
+            Icons.brush_rounded,
+            AppText.toolDraw,
+            onToggleDrawing,
+            active: drawing,
+          ),
+          _tool(
+            context,
+            Icons.auto_awesome_outlined,
+            AppText.toolSticker,
+            onDecorate,
+          ),
+          _tool(
+            context,
+            Icons.palette_outlined,
+            AppText.toolPaper,
+            onPickPaper,
+          ),
+          _tool(context, Icons.check_rounded, AppText.toolSave, onSave),
         ],
       ),
     );
   }
 
   Widget _tool(
+    BuildContext context,
     IconData icon,
-    String label,
+    AppText label,
     VoidCallback onTap, {
     bool active = false,
   }) {
@@ -118,7 +133,7 @@ class EditorToolBar extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -129,7 +144,7 @@ class EditorToolBar extends StatelessWidget {
             ),
             const SizedBox(height: 3),
             Text(
-              label,
+              context.t(label),
               style: const TextStyle(
                 fontSize: 10,
                 color: AppColors.textSecondary,
@@ -158,10 +173,13 @@ class DoodlePlaceholder extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.divider),
         ),
-        child: const Center(
+        child: Center(
           child: Text(
-            '点击进入手写涂鸦',
-            style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+            context.t(AppText.doodleHint),
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
       ),

@@ -163,9 +163,10 @@ void main() {
   group('settings defaults', () {
     test('AppSettings falls back to defaults when map is empty', () {
       final s = AppSettings.fromMap(const <String, Object?>{});
-      expect(s.nickname, '小橘同学');
+      expect(s.nickname, '');
       expect(s.themeSceneId, 'sunny');
       expect(s.defaultPaperColor, 0);
+      expect(s.language, 'zh');
     });
 
     test('copyWith changes only the given field', () {

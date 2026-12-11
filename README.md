@@ -15,7 +15,7 @@ and stamps you can put on a note.
 | Module | Details |
 |---|---|
 | **Notes** | Four categories, tags, search, favorites, pinning, trash, images, handwriting |
-| **Appearance** | 4 scene themes, 6 paper colors, 4 handwriting fonts plus the system font |
+| **Appearance** | 4 scene themes, 6 paper colors, Chinese / English UI |
 | **Decoration** | Stickers and stamps: star, flower, clover, done, important, idea... up to 6 per note |
 | **Privacy** | Fully offline. No internet permission in the manifest. Data stays on the device. |
 
@@ -93,5 +93,4 @@ The design docs are currently written in Chinese.
 ## License
 
 - Project code: [MIT](LICENSE)
-- Fonts: Google Fonts, SIL Open Font License 1.1 (see [`assets/fonts/`](assets/fonts/))
 - "Post-it" is a trademark of 3M. This project is not affiliated with 3M.

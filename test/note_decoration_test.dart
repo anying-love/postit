@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:postit_note_v2/core/i18n/app_text.dart';
 import 'package:postit_note_v2/data/models/note.dart';
 import 'package:postit_note_v2/data/models/note_decoration.dart';
 import 'package:postit_note_v2/features/editor/decoration_picker.dart';
@@ -84,6 +86,14 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          locale: const Locale('zh'),
+          supportedLocales: const <Locale>[Locale('zh'), Locale('en')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            AppStrings.delegate,
+          ],
           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(
@@ -119,6 +129,14 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          locale: const Locale('zh'),
+          supportedLocales: const <Locale>[Locale('zh'), Locale('en')],
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            AppStrings.delegate,
+          ],
           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(

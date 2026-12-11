@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../data/models/tag.dart';
 import '../../data/models/note_with_tags.dart';
 import '../constants/app_constants.dart';
+import '../i18n/app_text.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_theme.dart';
 // Flutter 的 material 库里也有 DateUtils，这里起别名避免歧义。
@@ -57,10 +58,7 @@ class NoteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final note = item.note;
-    final textStyle = AppTheme.noteTextStyle(
-      note.fontFamily,
-      color: PaperPalette.inkOn,
-    );
+    final textStyle = AppTheme.noteTextStyle(color: PaperPalette.inkOn);
 
     return Transform.rotate(
       angle: note.tiltRadians,
@@ -91,7 +89,9 @@ class NoteCard extends StatelessWidget {
                   ],
                   Expanded(
                     child: Text(
-                      note.displayTitle,
+                      note.displayTitle.isEmpty
+                          ? context.t(AppText.untitledNote)
+                          : note.displayTitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: textStyle.copyWith(
@@ -155,7 +155,10 @@ class NoteCard extends StatelessWidget {
               Row(
                 children: <Widget>[
                   Text(
-                    fmt.DateUtils.shortDate(note.createdAt),
+                    fmt.DateUtils.shortDate(
+                      note.createdAt,
+                      context.languageCode,
+                    ),
                     style: TextStyle(
                       fontSize: 11,
                       color: PaperPalette.inkMutedOn,

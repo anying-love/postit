@@ -24,7 +24,6 @@ abstract class NoteRepository {
     String body,
     String category,
     int paperColor,
-    String fontFamily,
   });
 
   /// 新建或更新一条笔记。

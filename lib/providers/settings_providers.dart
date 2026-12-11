@@ -40,11 +40,8 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
   Future<void> setDefaultPaperColor(int index) =>
       _update(SettingsKeys.defaultPaperColor, index);
 
-  Future<void> setDefaultFont(String family) =>
-      _update(SettingsKeys.defaultFont, family);
-
-  Future<void> setEditorFont(String family) =>
-      _update(SettingsKeys.editorFont, family);
+  Future<void> setLanguage(String code) =>
+      _update(SettingsKeys.language, code == 'en' ? 'en' : 'zh');
 }
 
 final settingsProvider = AsyncNotifierProvider<SettingsNotifier, AppSettings>(

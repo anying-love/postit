@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/utils/date_utils.dart' as fmt;
 import '../../core/widgets/common_widgets.dart';
@@ -15,16 +16,16 @@ class TrashPage extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('清空回收站？'),
-        content: const Text('清空后无法恢复，请谨慎操作。'),
+        title: Text(context.t(AppText.emptyTrashTitle)),
+        content: Text(context.t(AppText.emptyTrashBody)),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('取消'),
+            child: Text(context.t(AppText.cancel)),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('清空'),
+            child: Text(context.t(AppText.clear)),
           ),
         ],
       ),
@@ -42,22 +43,22 @@ class TrashPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('回收站'),
+        title: Text(context.t(AppText.trashTitle)),
         actions: <Widget>[
           if (count > 0)
             TextButton(
               onPressed: () => _emptyAll(context, ref),
-              child: const Text('清空'),
+              child: Text(context.t(AppText.clear)),
             ),
         ],
       ),
       body: trashAsync.when(
         data: (items) {
           if (items.isEmpty) {
-            return const EmptyState(
+            return EmptyState(
               icon: Icons.delete_outline_rounded,
-              title: '回收站是空的',
-              subtitle: '删除的笔记会先放到这里',
+              title: context.t(AppText.trashEmptyTitle),
+              subtitle: context.t(AppText.trashEmptySubtitle),
             );
           }
           return ListView.separated(
@@ -68,8 +69,10 @@ class TrashPage extends ConsumerWidget {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            const EmptyState(icon: Icons.error_outline_rounded, title: '加载失败'),
+        error: (_, _) => EmptyState(
+          icon: Icons.error_outline_rounded,
+          title: context.t(AppText.loadFailed),
+        ),
       ),
     );
   }
@@ -97,7 +100,9 @@ class _TrashTile extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  note.displayTitle,
+                  note.displayTitle.isEmpty
+                      ? context.t(AppText.untitledNote)
+                      : note.displayTitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -108,7 +113,15 @@ class _TrashTile extends ConsumerWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '删除于 ${fmt.DateUtils.shortDate(note.deletedAt ?? note.updatedAt)}',
+                  context.t(
+                    AppText.deletedAt,
+                    args: <String, String>{
+                      'date': fmt.DateUtils.shortDate(
+                        note.deletedAt ?? note.updatedAt,
+                        context.languageCode,
+                      ),
+                    },
+                  ),
                   style: const TextStyle(
                     fontSize: 11.5,
                     color: AppColors.textSecondary,
@@ -118,7 +131,7 @@ class _TrashTile extends ConsumerWidget {
             ),
           ),
           IconButton(
-            tooltip: '还原',
+            tooltip: context.t(AppText.restore),
             onPressed: () async {
               await ref.read(notesProvider.notifier).restore(note);
               ref.invalidate(trashProvider);
@@ -130,7 +143,7 @@ class _TrashTile extends ConsumerWidget {
             ),
           ),
           IconButton(
-            tooltip: '彻底删除',
+            tooltip: context.t(AppText.deleteForever),
             onPressed: () async {
               await ref.read(notesProvider.notifier).purge(note);
               ref.invalidate(trashProvider);

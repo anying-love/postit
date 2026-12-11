@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../../data/models/app_settings.dart';
@@ -15,16 +16,22 @@ class ProfileHeader extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final nickname = settings.nickname.isEmpty
+        ? context.t(AppText.defaultNickname)
+        : settings.nickname;
+    final signature = settings.signature.isEmpty
+        ? context.t(AppText.defaultSignature)
+        : settings.signature;
     return Row(
       children: <Widget>[
-        UserAvatar(nickname: settings.nickname, size: 64),
+        UserAvatar(nickname: nickname, size: 64),
         const SizedBox(width: 16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               _EditableLine(
-                text: settings.nickname,
+                text: nickname,
                 style: const TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w700,
@@ -34,7 +41,7 @@ class ProfileHeader extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
               _EditableLine(
-                text: settings.signature,
+                text: signature,
                 style: const TextStyle(
                   fontSize: 13,
                   color: AppColors.textSecondary,
@@ -60,20 +67,26 @@ class ProfileHeader extends ConsumerWidget {
     final result = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(isNickname ? '修改昵称' : '修改签名'),
+        title: Text(
+          context.t(isNickname ? AppText.editNickname : AppText.editSignature),
+        ),
         content: TextField(
           controller: controller,
           autofocus: true,
-          decoration: InputDecoration(hintText: isNickname ? '昵称' : '一句话签名'),
+          decoration: InputDecoration(
+            hintText: context.t(
+              isNickname ? AppText.nicknameHint : AppText.signatureHint,
+            ),
+          ),
         ),
         actions: <Widget>[
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('取消'),
+            child: Text(context.t(AppText.cancel)),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(controller.text),
-            child: const Text('保存'),
+            child: Text(context.t(AppText.save)),
           ),
         ],
       ),
@@ -139,9 +152,12 @@ class StatsRow extends ConsumerWidget {
     return stats.when(
       data: (s) => Row(
         children: <Widget>[
-          _StatCell(value: s.noteCount, label: '笔记'),
-          _StatCell(value: s.tagCount, label: '标签'),
-          _StatCell(value: s.favoriteCount, label: '收藏'),
+          _StatCell(value: s.noteCount, label: context.t(AppText.statNotes)),
+          _StatCell(value: s.tagCount, label: context.t(AppText.statTags)),
+          _StatCell(
+            value: s.favoriteCount,
+            label: context.t(AppText.statFavorites),
+          ),
         ],
       ),
       loading: () => const SizedBox(

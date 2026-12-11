@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/models/note_decoration.dart';
+import '../i18n/app_text.dart';
 import '../theme/app_palette.dart';
 
 /// 把 [DecorationSlot] 映射到屏幕位置与一点随手贴的旋转角。
@@ -54,7 +55,7 @@ class _Sticker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      kind.glyph,
+      kind.emoji ?? '⭐',
       style: TextStyle(
         fontSize: 26 * scale,
         height: 1,
@@ -87,7 +88,7 @@ class _Stamp extends StatelessWidget {
         borderRadius: BorderRadius.circular(3 * scale),
       ),
       child: Text(
-        kind.glyph,
+        context.t(decorationLabelFor(kind.id)),
         style: TextStyle(
           fontSize: 9.5 * scale,
           height: 1.2,

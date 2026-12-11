@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/i18n/app_text.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/common_widgets.dart';
 import '../../core/widgets/note_card.dart';
@@ -41,7 +42,7 @@ class HomePage extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                 child: SearchField(
-                  hint: '搜索笔记、标签、内容...',
+                  hint: context.t(AppText.homeSearchHint),
                   onChanged: (value) {
                     ref.read(noteFilterProvider.notifier).setKeyword(value);
                     goList();
@@ -52,9 +53,9 @@ class HomePage extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-                child: const Text(
-                  '分类',
-                  style: TextStyle(
+                child: Text(
+                  context.t(AppText.categories),
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textPrimary,
@@ -88,12 +89,12 @@ class HomePage extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
                 child: SectionHeader(
-                  title: '最近笔记',
+                  title: context.t(AppText.recentNotes),
                   trailing: GestureDetector(
                     onTap: goList,
-                    child: const Text(
-                      '查看全部',
-                      style: TextStyle(
+                    child: Text(
+                      context.t(AppText.viewAll),
+                      style: const TextStyle(
                         fontSize: 12.5,
                         color: AppColors.textSecondary,
                       ),
@@ -102,7 +103,7 @@ class HomePage extends ConsumerWidget {
                 ),
               ),
             ),
-            ..._recentSlivers(notesAsync, openEditor),
+            ..._recentSlivers(context, notesAsync, openEditor),
             const SliverToBoxAdapter(child: SizedBox(height: 96)),
           ],
         ),
@@ -112,18 +113,19 @@ class HomePage extends ConsumerWidget {
 
   /// 最近笔记：取最新 5 条横向滑动。
   List<Widget> _recentSlivers(
+    BuildContext context,
     AsyncValue<List<NoteWithTags>> notesAsync,
     void Function(String) openEditor,
   ) {
     return notesAsync.when(
       data: (items) {
         if (items.isEmpty) {
-          return const <Widget>[
+          return <Widget>[
             SliverToBoxAdapter(
               child: EmptyState(
                 icon: Icons.note_add_outlined,
-                title: '还没有笔记',
-                subtitle: '点击下方中间的 ➕\n写下第一个想法吧',
+                title: context.t(AppText.emptyNotesTitle),
+                subtitle: context.t(AppText.emptyNotesSubtitle),
               ),
             ),
           ];
@@ -159,12 +161,12 @@ class HomePage extends ConsumerWidget {
           ),
         ),
       ],
-      error: (_, _) => const <Widget>[
+      error: (_, _) => <Widget>[
         SliverToBoxAdapter(
           child: EmptyState(
             icon: Icons.error_outline_rounded,
-            title: '加载失败',
-            subtitle: '请稍后重试',
+            title: context.t(AppText.loadFailed),
+            subtitle: context.t(AppText.tryAgain),
           ),
         ),
       ],

@@ -116,7 +116,6 @@ class SqfliteNoteRepository implements NoteRepository {
     String body = '',
     String category = 'life',
     int paperColor = 0,
-    String fontFamily = 'system',
   }) async {
     final now = _now;
     final note = Note(
@@ -125,7 +124,6 @@ class SqfliteNoteRepository implements NoteRepository {
       body: body,
       category: category,
       paperColor: paperColor,
-      fontFamily: fontFamily,
       createdAt: now,
       updatedAt: now,
     );

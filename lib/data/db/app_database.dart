@@ -42,6 +42,13 @@ class AppDatabase {
               "ALTER TABLE notes ADD COLUMN decorations TEXT NOT NULL DEFAULT '[]'",
             );
           }
+          // v2 -> v3：字体自定义已移除，清掉遗留的设置项。
+          if (oldVersion < 3) {
+            await db.delete(
+              'settings',
+              where: "key IN ('default_font', 'editor_font')",
+            );
+          }
         },
       ),
     );
@@ -59,7 +66,6 @@ class AppDatabase {
         body          TEXT    NOT NULL DEFAULT '',
         category      TEXT    NOT NULL DEFAULT 'life',
         paper_color   INTEGER NOT NULL DEFAULT 0,
-        font_family   TEXT    NOT NULL DEFAULT 'system',
         decorations   TEXT    NOT NULL DEFAULT '[]',
         is_favorite   INTEGER NOT NULL DEFAULT 0,
         is_pinned     INTEGER NOT NULL DEFAULT 0,
