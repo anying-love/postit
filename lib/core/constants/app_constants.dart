@@ -46,7 +46,7 @@ enum ThemeScene {
 class AppConstants {
   const AppConstants._();
 
-  static const String appVersion = '2.0.0';
+  static const String appVersion = '2.1.0';
 
   /// 数据库文件名。
   static const String dbName = 'postit_note.db';

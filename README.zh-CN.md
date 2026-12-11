@@ -63,7 +63,7 @@ lib/
 | 指标 | 值 |
 |---|---|
 | 静态检查 | `flutter analyze` 零问题 |
-| 自动化测试 | 38 项全部通过 |
+| 自动化测试 | 56 项全部通过 |
 | 最低系统 | 由 Flutter 的 `minSdkVersion` 决定（Android 7.0 / API 24）|
 | 网络权限 | 无 |
 

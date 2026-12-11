@@ -64,7 +64,7 @@ Dependency direction: `features → providers → data → core`.
 | Metric | Value |
 |---|---|
 | Static analysis | `flutter analyze` reports no issues |
-| Automated tests | 38 passing |
+| Automated tests | 56 passing |
 | Minimum Android | Set by Flutter's `minSdkVersion` (Android 7.0 / API 24) |
 | Network permission | None |
 
