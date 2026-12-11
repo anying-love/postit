@@ -5,7 +5,9 @@ import 'package:postit_note_v2/data/models/note_with_tags.dart';
 import 'package:postit_note_v2/data/models/stroke.dart';
 import 'package:postit_note_v2/data/models/tag.dart';
 import 'package:postit_note_v2/data/models/tag_link.dart';
+import 'package:postit_note_v2/data/models/mood.dart';
 import 'package:postit_note_v2/data/repositories/impl/local_media_store.dart';
+import 'package:postit_note_v2/data/repositories/mood_repository.dart';
 import 'package:postit_note_v2/data/repositories/note_repository.dart';
 import 'package:postit_note_v2/data/repositories/tag_repository.dart';
 
@@ -299,4 +301,18 @@ class InMemoryTagRepository implements TagRepository {
         ),
     ];
   }
+}
+
+/// 内存版心情仓库。
+class InMemoryMoodRepository implements MoodRepository {
+  final Map<String, Mood> _moods = <String, Mood>{};
+
+  @override
+  Future<Map<String, Mood>> all() async => Map<String, Mood>.of(_moods);
+
+  @override
+  Future<void> set(String day, Mood mood) async => _moods[day] = mood;
+
+  @override
+  Future<void> clear(String day) async => _moods.remove(day);
 }

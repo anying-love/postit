@@ -1,9 +1,19 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:postit_note_v2/core/i18n/app_text.dart';
 import 'package:postit_note_v2/data/models/mood.dart';
 import 'package:postit_note_v2/data/models/tag.dart';
+import 'package:postit_note_v2/features/garden/garden_page.dart';
 import 'package:postit_note_v2/features/garden/garden_widgets.dart';
 import 'package:postit_note_v2/features/garden/tag_constellation.dart';
+import 'package:postit_note_v2/providers/app_providers.dart';
+import 'package:postit_note_v2/providers/mood_providers.dart';
+import 'package:postit_note_v2/providers/note_providers.dart';
+import 'package:postit_note_v2/providers/tag_providers.dart';
+
+import 'fakes.dart';
 
 void main() {
   group('mood day keys', () {
@@ -111,6 +121,44 @@ void main() {
       final big = bubbles.firstWhere((b) => b.tagId == 't0');
       final small = bubbles.firstWhere((b) => b.tagId == 't1');
       expect(big.radius, greaterThan(small.radius));
+    });
+  });
+
+  group('garden page', () {
+    testWidgets('renders the three sections in Chinese', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            noteRepositoryProvider.overrideWithValue(InMemoryNoteRepository()),
+            tagRepositoryProvider.overrideWithValue(InMemoryTagRepository()),
+            mediaRepositoryProvider.overrideWithValue(
+              InMemoryMediaRepository(),
+            ),
+            moodRepositoryProvider.overrideWithValue(InMemoryMoodRepository()),
+          ],
+          child: MaterialApp(
+            locale: const Locale('zh'),
+            supportedLocales: const <Locale>[Locale('zh'), Locale('en')],
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              AppStrings.delegate,
+            ],
+            home: const GardenPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('标签星图'), findsOneWidget);
+      expect(find.text('心情日历'), findsOneWidget);
+      expect(find.text('今天'), findsOneWidget);
+
+      // 每月回顾在首屏之下，滚到底再断言。
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.pumpAndSettle();
+      expect(find.text('每月回顾'), findsOneWidget);
     });
   });
 }
