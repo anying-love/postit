@@ -12,6 +12,13 @@ A fully offline Android notes app: paper-style sticky notes, categories and
 tags, search and favorites, trash, images, handwriting doodles, and stickers
 and stamps you can put on a note.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/screenshot-1.png" width="300" alt="Post-it Notes screen 1">
+  <img src="docs/screenshots/screenshot-2.png" width="300" alt="Post-it Notes screen 2">
+</p>
+
 ---
 
 ## Features
@@ -40,7 +47,7 @@ Build:
 flutter build apk --release
 ```
 
-See [docs/构建.md](docs/构建.md) for the full guide (currently in Chinese).
+See [docs/构建.md](docs/构建.md) for the full guide.
 
 ---
 
@@ -85,13 +92,10 @@ Dependency direction: `features → providers → data → core`.
 
 ## Documentation
 
-The design docs are currently written in Chinese.
-
 | Document | Contents |
 |---|---|
 | [架构.md](docs/架构.md) | Layering, providers, data flow |
 | [构建.md](docs/构建.md) | From zero to APK |
-| [开发历程.md](docs/开发历程.md) | Key decisions and pitfalls |
 
 ---
 
