@@ -15,8 +15,9 @@ and stamps you can put on a note.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/screenshot-1.jpg" width="300" alt="Post-it Notes screen 1">
-  <img src="docs/screenshots/screenshot-2.jpg" width="300" alt="Post-it Notes screen 2">
+  <img src="docs/screenshots/screenshot-1.jpg" width="44%" alt="Post-it Notes screen 1">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/screenshot-2.jpg" width="44%" alt="Post-it Notes screen 2">
 </p>
 
 ---
