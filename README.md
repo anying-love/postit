@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon/app_icon.png" width="120" alt="Post-it Notes app icon">
+</p>
+
 # Post-it Notes v2
 
 English | [简体中文](README.zh-CN.md)
