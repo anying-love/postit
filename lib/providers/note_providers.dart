@@ -93,6 +93,7 @@ class NotesNotifier extends AsyncNotifier<List<NoteWithTags>> {
     await _repo.softDelete(note.id);
     await refresh();
     ref.invalidate(statsProvider);
+    ref.invalidate(trashProvider);
   }
 
   /// 从回收站还原。

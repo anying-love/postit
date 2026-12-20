@@ -110,11 +110,19 @@ class SqfliteNoteRepository implements NoteRepository {
 
   @override
   Future<void> upsert(Note note) async {
-    await _db.insert(
+    // 不能用 INSERT OR REPLACE：REPLACE 会先删除旧行，外键的
+    // ON DELETE CASCADE 会把该笔记的标签、图片、笔迹记录一并清掉。
+    // 先 UPDATE、未命中再 INSERT，语义等价且不触发级联。
+    final values = note.toMap();
+    final updated = await _db.update(
       'notes',
-      note.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
+      values,
+      where: 'id = ?',
+      whereArgs: <Object?>[note.id],
     );
+    if (updated == 0) {
+      await _db.insert('notes', values);
+    }
   }
 
   /// 新建一条笔记并返回实体。
